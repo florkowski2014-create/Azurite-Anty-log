@@ -15,7 +15,7 @@ repositories {
 dependencies {
     compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
     compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.9")
-    compileOnly("com.palmergames.bukkit.towny:towny:TWOJA_WERSJA")
+    compileOnly("com.palmergames.bukkit.towny:towny:0.101.2.5")
 }
 
 java {
