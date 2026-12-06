@@ -22,6 +22,6 @@ wiadomosci:
   worldguard:
   odbijanie: true
   sila: 1.0
-
+  region-zablokowany: "&cNie mozesz wejsc do strefy bez PvP podczas walki!"
 # dopisz też w sekcji wiadomosci:
 #  region-zablokowany: "&cNie mozesz wejsc do strefy bez PvP podczas walki!"
