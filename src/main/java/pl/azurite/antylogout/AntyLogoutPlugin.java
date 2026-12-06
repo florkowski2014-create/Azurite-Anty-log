@@ -1,5 +1,7 @@
 package pl.azurite.antylogout;
 
+import org.bukkit.Location;
+import java.util.function.Predicate;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
