@@ -1,10 +1,9 @@
 package pl.azurite.antylogout;
 
-import org.bukkit.Location;
-import java.util.function.Predicate;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -17,6 +16,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Predicate;
 
 public final class AntyLogoutPlugin extends JavaPlugin {
 
@@ -29,31 +29,33 @@ public final class AntyLogoutPlugin extends JavaPlugin {
         saveDefaultConfig();
         loadSettings();
         getServer().getPluginManager().registerEvents(new CombatListener(this), this);
+
+        Predicate<Location> noPvp = loc -> false;
+        boolean any = false;
+
+        if (getConfig().getBoolean("worldguard.odbijanie", true)
+                && getServer().getPluginManager().getPlugin("WorldGuard") != null) {
+            WorldGuardHook wg = new WorldGuardHook();
+            noPvp = noPvp.or(wg::isNoPvp);
+            any = true;
+            getLogger().info("WorldGuard wykryty - odbijanie ze stref bez PvP wlaczone.");
+        }
+
+        if (getConfig().getBoolean("towny.odbijanie", true)
+                && getServer().getPluginManager().getPlugin("Towny") != null) {
+            TownyHook towny = new TownyHook();
+            noPvp = noPvp.or(towny::isNoPvp);
+            any = true;
+            getLogger().info("Towny wykryty - odbijanie z ziem bez PvP wlaczone.");
+        }
+
+        if (any) {
+            getServer().getPluginManager().registerEvents(new RegionListener(this, noPvp), this);
+        }
+
         getServer().getScheduler().runTaskTimer(this, this::tick, 20L, 20L);
     }
-    Predicate<Location> noPvp = loc -> false;
-boolean any = false;
 
-if (getConfig().getBoolean("worldguard.odbijanie", true)
-        && getServer().getPluginManager().getPlugin("WorldGuard") != null) {
-    WorldGuardHook wg = new WorldGuardHook();
-    noPvp = noPvp.or(wg::isNoPvp);
-    any = true;
-    getLogger().info("WorldGuard wykryty - odbijanie ze stref bez PvP wlaczone.");
-}
-
-if (getConfig().getBoolean("towny.odbijanie", true)
-        && getServer().getPluginManager().getPlugin("Towny") != null) {
-    TownyHook towny = new TownyHook();
-    noPvp = noPvp.or(towny::isNoPvp);
-    any = true;
-    getLogger().info("Towny wykryty - odbijanie z ziem bez PvP wlaczone.");
-}
-
-if (any) {
-    getServer().getPluginManager().registerEvents(new RegionListener(this, noPvp), this);
-}
-}
     private void loadSettings() {
         reloadConfig();
         durationMs = Math.max(1, getConfig().getInt("czas-sekundy", 30)) * 1000L;
