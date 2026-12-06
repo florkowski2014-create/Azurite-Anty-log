@@ -2,6 +2,7 @@ name: AzuriteAntyLogout
 version: '${version}'
 main: pl.azurite.antylogout.AntyLogoutPlugin
 api-version: '1.21'
+softdepend: [WorldGuard]
 description: Antylogout - podczas walki tylko /msg i /r, wyjscie z serwera = smierc
 commands:
   antylogout:
