@@ -19,3 +19,9 @@ wiadomosci:
   komenda-zablokowana: "&cPodczas walki mozesz uzywac tylko /msg i /r!"
   wyjscie: "&e{gracz} &cwyszedl z serwera podczas walki i zginal!"
   reload: "&aKonfiguracja przeladowana."
+  worldguard:
+  odbijanie: true
+  sila: 1.0
+
+# dopisz też w sekcji wiadomosci:
+#  region-zablokowany: "&cNie mozesz wejsc do strefy bez PvP podczas walki!"
