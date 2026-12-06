@@ -29,7 +29,12 @@ public final class AntyLogoutPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new CombatListener(this), this);
         getServer().getScheduler().runTaskTimer(this, this::tick, 20L, 20L);
     }
-
+if (getConfig().getBoolean("worldguard.odbijanie", true)
+        && getServer().getPluginManager().getPlugin("WorldGuard") != null) {
+    WorldGuardHook hook = new WorldGuardHook();
+    getServer().getPluginManager().registerEvents(new RegionListener(this, hook), this);
+    getLogger().info("WorldGuard wykryty - odbijanie ze stref bez PvP wlaczone.");
+}
     private void loadSettings() {
         reloadConfig();
         durationMs = Math.max(1, getConfig().getInt("czas-sekundy", 30)) * 1000L;
