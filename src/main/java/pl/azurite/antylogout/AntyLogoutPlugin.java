@@ -31,11 +31,28 @@ public final class AntyLogoutPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new CombatListener(this), this);
         getServer().getScheduler().runTaskTimer(this, this::tick, 20L, 20L);
     }
+    Predicate<Location> noPvp = loc -> false;
+boolean any = false;
+
 if (getConfig().getBoolean("worldguard.odbijanie", true)
         && getServer().getPluginManager().getPlugin("WorldGuard") != null) {
-    WorldGuardHook hook = new WorldGuardHook();
-    getServer().getPluginManager().registerEvents(new RegionListener(this, hook), this);
+    WorldGuardHook wg = new WorldGuardHook();
+    noPvp = noPvp.or(wg::isNoPvp);
+    any = true;
     getLogger().info("WorldGuard wykryty - odbijanie ze stref bez PvP wlaczone.");
+}
+
+if (getConfig().getBoolean("towny.odbijanie", true)
+        && getServer().getPluginManager().getPlugin("Towny") != null) {
+    TownyHook towny = new TownyHook();
+    noPvp = noPvp.or(towny::isNoPvp);
+    any = true;
+    getLogger().info("Towny wykryty - odbijanie z ziem bez PvP wlaczone.");
+}
+
+if (any) {
+    getServer().getPluginManager().registerEvents(new RegionListener(this, noPvp), this);
+}
 }
     private void loadSettings() {
         reloadConfig();
